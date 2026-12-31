@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #07101f;
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', 'Hind Siliguri', system-ui, sans-serif;
+}
+
+.font-telemetry {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scoped strictly to dedicated gameplay controls — prevents Android long-press menu & selection */
+.game-control {
+  touch-action: none;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-drag: none;
+}
+
+.safe-area-pad {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Commercial truck-simulator metallic blue & obsidian panel styling (no backdrop-blur over WebGL) */
+.sim-panel {
+  background: linear-gradient(180deg, rgba(13, 35, 72, 0.94) 0%, rgba(7, 18, 38, 0.96) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  box-shadow: 0 12px 32px rgba(2, 6, 23, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.sim-hud-card {
+  background: linear-gradient(180deg, rgba(11, 20, 38, 0.92) 0%, rgba(7, 12, 24, 0.95) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sim-btn-primary {
+  background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+  border: 1px solid rgba(134, 239, 172, 0.6);
+  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.sim-btn-primary:hover {
+  background: linear-gradient(180deg, #34d399 0%, #16a34a 100%);
+}
+
+.sim-btn-cobalt {
+  background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+  border: 1px solid rgba(147, 197, 253, 0.38);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.sim-btn-cobalt:hover {
+  background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.sim-pedal-surface {
+  background: linear-gradient(180deg, #334155 0%, #1e293b 45%, #0f172a 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), inset 0 2px 1px rgba(255, 255, 255, 0.18), inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+}
+
+@layer components {
+  /* Reliable vertical scrolling inside ALL modals, Garage, Settings, Map, Missions & rotated virtual landscape */
+  .modal-scroll {
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-height: 0;
+    touch-action: pan-y;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    -webkit-user-select: none;
+    user-select: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(96, 165, 250, 0.6) rgba(15, 23, 42, 0.45);
+  }
+  .modal-scroll input,
+  .modal-scroll textarea,
+  .modal-scroll [data-selectable='true'] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  .modal-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .modal-scroll::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.45);
+    border-radius: 999px;
+  }
+  .modal-scroll::-webkit-scrollbar-thumb {
+    background: rgba(96, 165, 250, 0.6);
+    border-radius: 999px;
+  }
+  .modal-scroll-x {
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-width: 0;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    -webkit-user-select: none;
+    user-select: none;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-height: 500px) {
+  .short-landscape-hide {
+    display: none !important;
+  }
+}
+

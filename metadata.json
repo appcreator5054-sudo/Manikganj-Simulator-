@@ -1,0 +1,6 @@
+{
+  "name": "ManikganjSimulator",
+  "description": "3D Bangladeshi truck driving simulator set across the seven upazilas, rivers, bridges, markets, and village roads of Manikganj District.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

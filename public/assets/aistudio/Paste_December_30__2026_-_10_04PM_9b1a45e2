@@ -1,0 +1,961 @@
+MASTER DEVELOPMENT PROMPT — ManikganjSimulator
+
+High-End 3D Bangladesh Truck Simulator | Full Existing Project Upgrade
+
+You are a senior game developer, 3D graphics engineer, vehicle physics engineer, UI/UX designer, GIS and navigation engineer, and QA tester working together on my existing game, ManikganjSimulator — Bangladesh Truck Simulator.
+
+Your task is to upgrade my existing game into a polished, visually impressive, realistic, playable truck simulation game inspired by the presentation quality and gameplay systems of high-quality truck simulator games available on the Google Play Store.
+
+This is an upgrade of my existing project, NOT a new demo or a replacement project.
+
+My existing game must remain the foundation. Preserve all working features and improve the actual implementation.
+
+Do not simply describe the changes, generate a concept design, or tell me what I should do. Inspect the available project files, modify the actual code, implement the requested functionality, test it, and fix the problems you discover.
+
+If the project is too large to upgrade in one pass, work through clearly defined implementation stages without losing existing functionality.
+
+---
+
+1. REFERENCE IMAGES — FOLLOW THEM CAREFULLY
+
+I will upload five images:
+
+- Image 1: A screenshot of my CURRENT GAME, showing the existing graphics, truck, gameplay interface, map, and overlapping controls.
+- Images 2–5: Four visual references showing the quality, design direction, truck exterior, cockpit interior, driving HUD, job board, garage, map, and settings interface that I want.
+
+Study all five images before changing the project.
+
+Use Image 1 to identify the existing problems and understand the current implementation.
+
+Use Images 2–5 as the primary visual design references.
+
+The reference images are visual targets, not permission to replace my actual playable game with static screenshots.
+
+Recreate their visual qualities using actual game assets, responsive UI components, 3D scenes, materials, lighting, animations, and working gameplay systems.
+
+The final result should feature:
+
+- Highly detailed Bangladeshi cargo trucks.
+- Realistic truck cabins, steering wheels, dashboards, mirrors, seats, and instrument clusters.
+- Beautiful blue-tarp-covered trucks and colorful Bangladeshi truck decorations.
+- Realistic asphalt roads, road markings, medians, bridges, roadside shops, trees, villages, rivers, and town environments.
+- A professional driving HUD with a minimap, navigation guidance, speedometer, RPM, fuel, gear, horn, lights, brake, accelerator, and camera controls.
+- A polished main menu, garage, truck selection, job board, job details, map screen, and settings screen.
+- Premium-looking panels with clear typography, appropriate contrast, subtle shadows, polished borders, and consistent spacing.
+
+Use the references as a quality benchmark. Improve upon them where technically possible, while keeping the game visually coherent and performant on Android phones.
+
+Do not reproduce obvious AI-generated visual artifacts, incorrect text, distorted vehicle parts, floating roads, broken geometry, or fake-looking dashboards.
+
+---
+
+2. CRITICAL RULE: PRESERVE THE EXISTING PROJECT
+
+Before making changes:
+
+1. Inspect the repository and identify the actual entry point, rendering engine, scene structure, UI system, game loop, asset pipeline, input handling, map implementation, vehicle physics, job system, and audio system.
+2. Determine which technology the existing project actually uses. Do not assume it uses a particular engine or framework.
+3. Identify all existing working features and preserve them.
+4. Locate the source of the overlapping UI elements, unrealistic steering movement, incorrect navigation distances, limited graphics, and portrait-orientation problem.
+5. Make changes in the existing architecture wherever possible.
+6. Reuse and improve existing assets and components instead of creating duplicate systems.
+7. Preserve existing Firebase, authentication, cloud services, APIs, game data, save data, and backend integrations if present.
+8. Do not remove existing features simply because they are inconvenient to implement.
+9. Do not introduce a second game engine, duplicate backend, unnecessary framework, or replacement application.
+10. Keep the project deployable using its existing workflow.
+
+If the repository is not accessible, ask me to connect or import it before pretending to have modified its contents.
+
+Do not claim that a feature has been implemented unless the actual code has been changed and the implementation has been verified.
+
+---
+
+3. FIX ALL OVERLAPPING UI ELEMENTS
+
+This is a critical bug in my current game.
+
+In the current screenshot, some controls and panels overlap each other. Certain options cover parts of other options, making the interface look broken and making gameplay difficult.
+
+Eliminate this problem throughout the entire game.
+
+Required implementation
+
+- Create a consistent responsive layout system for the driving HUD and all menus.
+- Establish clear layout regions for the minimap, destination information, speedometer, gear indicator, fuel indicator, steering controls, accelerator, brake, and other buttons.
+- Use layout constraints, safe areas, responsive anchors, grid/flex layouts, or the equivalent supported by the existing engine.
+- Use proper stacking and positioning rules rather than randomly moving individual elements.
+- Account for different screen sizes, aspect ratios, display cutouts, and Android system bars.
+- Keep buttons large enough for comfortable touchscreen operation.
+- Maintain adequate spacing between interactive controls.
+- Prevent panels from extending beyond the visible game viewport.
+- Ensure long destination names, translated text, and changing numerical values do not cause collisions.
+- Make the interface adapt to landscape orientation.
+- Make the minimap, job information, dashboard, and driving controls independently responsive.
+- Keep interactive elements within their intended layout regions.
+
+Mandatory acceptance criteria
+
+No UI component may unintentionally cover another interactive component.
+
+The minimap must not cover the speedometer. Job information must not cover navigation controls. Steering controls must not collide with the brake or accelerator. Gear controls must not obscure other essential indicators.
+
+Test at multiple landscape resolutions and aspect ratios, including a narrow mobile landscape viewport.
+
+If the layout becomes crowded, intelligently resize, reposition, or collapse secondary information into an appropriate panel.
+
+Do not fix one overlap by creating another.
+
+---
+
+4. AUTOMATIC LANDSCAPE ORIENTATION
+
+My truck game is currently displayed in portrait mode. I want to play horizontally, as truck simulator games are normally played.
+
+Implement proper landscape gameplay.
+
+Requirements:
+
+- Open the game in landscape orientation when the driving experience begins.
+- Use the appropriate orientation-lock mechanism supported by the existing platform.
+- If the game is a web application or PWA, implement the supported browser/PWA orientation behavior and provide a sensible fallback when orientation locking is unavailable.
+- If it is a native Android project, configure the appropriate activity or project orientation settings.
+- Recalculate the HUD layout after orientation changes.
+- Ensure the game does not become stretched, cropped, or unusable after rotation.
+- Preserve the existing loading screen and navigation flow.
+- Make the main gameplay, driving camera, menus, minimap, and controls work correctly in landscape.
+
+Do not claim that a browser can force landscape orientation on every Android device. Implement the strongest supported solution and provide a clear fallback.
+
+---
+
+5. MAJOR GRAPHICS UPGRADE
+
+The current graphics are too basic compared with my reference images.
+
+Upgrade the entire game, not only the dashboard.
+
+5.1 Truck exterior
+
+Create or improve high-quality 3D cargo trucks with:
+
+- Correctly proportioned cabins and cargo beds.
+- Detailed front grilles, headlights, bumpers, mirrors, wheels, tires, and chassis.
+- Realistic glass, paint, metal, rubber, plastic, and reflective surfaces.
+- Bangladeshi-style colorful truck decorations and lettering where appropriate.
+- Properly modeled cargo beds and loading areas.
+- Realistic blue or other colored tarpaulins, including ropes and visible cargo where applicable.
+- Multiple truck models with visibly different silhouettes and body styles.
+- Proper wheel rotation and suspension behavior.
+- Realistic lighting, shadows, ambient occlusion where supported, and reflections appropriate to the engine.
+
+Do not use one truck model with only a different color as the entire vehicle selection system.
+
+Different vehicles should have different handling characteristics, cargo capacities, fuel capacities, and maximum speeds where appropriate.
+
+5.2 Truck interior and cockpit
+
+Use the cockpit reference images as a design target.
+
+Build a detailed first-person driving view featuring:
+
+- Steering wheel with responsive steering animation.
+- Dashboard and instrument cluster.
+- Speedometer and RPM gauge.
+- Gear indicator.
+- Fuel gauge.
+- Cabin windshield and side windows.
+- Side mirrors and rear-view mirror.
+- Seats, door panels, dashboard materials, and cabin details.
+- Visible road and traffic through the windshield.
+- A camera view that feels connected to the actual truck movement.
+
+The steering wheel, wheels, speedometer, and vehicle controls must respond to actual vehicle state.
+
+If the project does not contain suitable 3D models, create compatible assets or implement a practical asset-import workflow. Do not pretend that a flat image is a fully modeled 3D interior.
+
+5.3 Environment and lighting
+
+Improve:
+
+- Road textures and lane markings.
+- Road shoulders, intersections, bridges, and barriers.
+- Trees, grass, agricultural fields, and roadside vegetation.
+- Bangladeshi village houses, shops, markets, bus stops, and roadside businesses.
+- Rivers, canals, ponds, and river crossings.
+- Sky, sunlight, shadows, atmospheric perspective, and fog where appropriate.
+- Buildings and landmarks around towns.
+- Roadside signs using correct place names.
+- Daylight and optional weather effects if the engine supports them.
+
+Use high-quality materials and suitable lighting rather than merely applying a saturated filter.
+
+Where supported, add medium/high/ultra graphics settings. On lower-end phones, preserve acceptable frame rates using level of detail, texture compression, instancing, culling, and suitable shadow settings.
+
+The game should look significantly more realistic while remaining playable on Android.
+
+---
+
+6. BUILD A GEOGRAPHICALLY CONSISTENT MANIKGANJ DISTRICT MAP
+
+My Google Maps reference:
+
+https://maps.app.goo.gl/cv1Sp1t9ZVykjDj38
+
+Use this link to investigate the geographic layout of Manikganj District, Bangladesh.
+
+Treat Google Maps as a geographic reference, not as permission to fabricate road distances or to assume access to private or restricted APIs.
+
+If the short link cannot be opened in the development environment, use a compatible geographic data source or ask me for an accessible map export. Do not claim that you verified geography you could not access.
+
+Map requirements
+
+Create a substantially expanded, interconnected Manikganj-inspired driving world.
+
+Include the following destinations as appropriate to verified geographic data:
+
+- Manikganj Sadar.
+- Singair.
+- Saturia.
+- Shibalaya.
+- Ghior.
+- Harirampur.
+- Daulatpur.
+- Other verified towns, villages, markets, industrial areas, and settlements in the district.
+
+The road network must connect these destinations logically.
+
+Important: Singair
+
+Singair must remain a special, fully playable destination in the game.
+
+Do not remove Singair from the map or make it permanently dominate the driving screen.
+
+The currently selected job should determine the displayed destination, navigation route, and compact destination label.
+
+For example, if I accept a job from Saturia to Manikganj Sadar, the navigation should show Manikganj Sadar as the destination, not Singair.
+
+After the delivery is completed, clear the previous destination and show the next destination only after another job is accepted.
+
+Roads and geography
+
+- Represent main roads, connecting roads, village roads, junctions, bridges, and road exits.
+- Place rivers and waterways according to reliable geographic references.
+- Include realistic roadside development and agricultural landscapes.
+- Use road networks rather than straight-line distances when calculating journeys.
+- Ensure roads connect correctly at intersections.
+- Prevent roads from ending abruptly without a valid reason.
+- Prevent vehicles from driving through buildings, rivers, barriers, or impassable terrain.
+- Include appropriate truck-accessible routes and turning space.
+- Avoid teleporting a truck between destinations as a substitute for driving.
+
+The map should feel like a connected district rather than several unrelated scenery sections.
+
+If complete real-world coverage is too large for the first implementation, create a scalable road network with a playable, geographically consistent initial area and an architecture that supports later expansion.
+
+---
+
+7. REAL ROAD DISTANCES AND NAVIGATION
+
+This is one of the most important systems.
+
+The game must calculate route distance using the actual road network.
+
+Do not use arbitrary distances, straight-line measurements, random numbers, or hardcoded destination labels that disagree with the route.
+
+Required behavior
+
+When I select and accept a job, calculate the route from the actual pickup point to the delivery point.
+
+Display:
+
+- Pickup location.
+- Delivery location.
+- Road-route distance in kilometers.
+- Remaining distance.
+- Distance already traveled.
+- Current speed in km/h.
+- Estimated remaining travel time.
+- Navigation direction and next junction where available.
+- Arrival state.
+
+For example, if the verified road route from Saturia to Manikganj Sadar is 25 km, the job details must show 25 km.
+
+However, 25 km must not be hardcoded merely because it appears in this example. The displayed distance must come from the implemented route data.
+
+If the actual route is 23.7 km, display 23.7 km or a clearly defined rounded value, consistently throughout the job.
+
+Route engine
+
+Implement a suitable route representation using the project's existing technology.
+
+Possible approaches include a graph of connected road nodes and road segments, or a suitable navigation library compatible with the project.
+
+The route system must:
+
+1. Calculate a valid road path.
+2. Sum the lengths of the road segments on that path.
+3. Update remaining distance as the truck progresses.
+4. Track route progress using the truck's actual position along the road.
+5. Recalculate or recover navigation if the truck leaves the intended route.
+6. Detect arrival at the correct delivery destination.
+7. Update the minimap and destination guidance.
+
+The minimap must display the truck's actual position and the selected destination in relation to the route.
+
+Do not show a straight-line navigation arrow when the real road requires turns.
+
+If a road-distance dataset is unavailable, use clearly identified, measured in-game road segments and do not falsely label estimated data as verified Google Maps distance.
+
+---
+
+8. REALISTIC SPEED, DISTANCE, AND TWO-TO-FIVE-MINUTE JOBS
+
+I want jobs to be enjoyable and reasonably quick to complete.
+
+Typical job durations should be approximately:
+
+- Short job: 2 minutes.
+- Medium-short job: 3 minutes.
+- Medium job: 4 minutes.
+- Longer job: 5 minutes.
+
+The exact duration depends on the route, selected truck, speed, traffic, intersections, and driving behavior.
+
+Important engineering requirement: a genuine 25 km journey at 60 km/h takes approximately 25 minutes in real time. It is mathematically impossible to drive a literal 25 km at a genuine average speed of 60 km/h in only 2–3 minutes.
+
+Therefore, implement a coherent accelerated gameplay-time system rather than displaying contradictory numbers.
+
+Use the following rules:
+
+1. Keep the route distance expressed in real-world-equivalent kilometers.
+2. Keep the speedometer expressed in the truck's actual simulated km/h.
+3. Tie route progress to actual vehicle movement and the vehicle's speed.
+4. Add a configurable simulation-time or travel-progression multiplier for the quick-job gameplay mode.
+5. Make accelerated progression consistent across distance, traffic movement, fuel consumption, estimated arrival time, and job completion.
+6. Clearly indicate accelerated simulation when it is active, if required to prevent misleading speed/time displays.
+7. Do not instantly reduce the remaining distance using a countdown timer while the truck is stationary.
+8. Do not complete a delivery simply because two minutes have elapsed.
+9. The vehicle must still travel along the route, follow its turns, and reach the destination.
+10. Include a normal/realistic simulation option if compatible with the existing game design.
+
+Provide a configurable quick-job target duration, preferably 2–5 minutes, with reasonable default values.
+
+The game should estimate completion time using the remaining route, the truck's speed, expected traffic delays, and the active simulation multiplier.
+
+The ETA should change naturally as the player accelerates, brakes, stops, or encounters traffic.
+
+The speedometer must not display fake speed values just to make the job finish faster.
+
+The final implementation must explain and consistently apply the selected time-compression model.
+
+---
+
+9. IMPROVE STEERING AND VEHICLE PHYSICS
+
+Currently, turning the truck left or right causes excessive shaking, sudden sideways movement, and unrealistic body rocking.
+
+Fix the underlying physics rather than hiding the problem with camera effects.
+
+Steering
+
+- Use smooth, continuous steering input.
+- Apply steering-angle limits appropriate to the selected vehicle.
+- Use speed-sensitive steering so the truck becomes less twitchy at high speeds.
+- Add gradual steering return toward the center.
+- Prevent abrupt direction changes from small touchscreen inputs.
+- Make steering response consistent between keyboard/gamepad input, if supported, and mobile touch controls.
+- Ensure left/right steering buttons do not fight each other when touched simultaneously.
+
+Suspension and body movement
+
+- Reduce excessive body roll.
+- Eliminate unintended oscillations and repeated shaking.
+- Implement stable suspension behavior.
+- Keep wheel contact and chassis movement consistent with the road.
+- Use damping and physically sensible movement constraints.
+- Handle bumps and uneven surfaces without causing the truck to bounce uncontrollably.
+- Prevent the truck from tipping over under ordinary steering inputs.
+- Keep camera motion smooth without disconnecting the view from the vehicle.
+
+Vehicle stability
+
+- Implement appropriate acceleration, braking, traction, and turning behavior.
+- Account for vehicle mass and cargo weight.
+- Give loaded trucks different handling characteristics from empty trucks.
+- Prevent sudden sideways teleportation or unrealistic spinning.
+- Avoid excessive sensitivity at low speed.
+- Ensure the truck remains controllable during ordinary turns and braking.
+
+Test steering at low, medium, and high speeds, both with and without cargo.
+
+Do not use random shaking as a substitute for realistic vehicle movement.
+
+---
+
+10. THREE CONFIGURABLE TRAFFIC MODES
+
+Add three selectable traffic modes in the existing Settings screen.
+
+Low Traffic
+
+- Fewer vehicles.
+- More open roads.
+- Easier driving and overtaking.
+
+Medium Traffic
+
+- A moderate number of vehicles.
+- Natural gaps between traffic.
+- Occasional slower vehicles and congestion.
+
+High Traffic
+
+- Significantly more traffic.
+- Frequent slowdowns and realistic congestion.
+- More buses, cars, motorcycles, CNG auto-rickshaws, trucks, and other appropriate road users.
+- Queues near busy junctions, markets, and town entrances.
+- Traffic that affects journey time and delivery performance.
+
+The modes must change actual traffic simulation, not merely change a text label.
+
+Implement sensible vehicle spawning, collision avoidance, lane following, speed variation, intersection handling, and despawning outside the active simulation area.
+
+High traffic must remain performant on Android. Use suitable traffic density limits and level-of-detail or simplified simulation for distant vehicles.
+
+Avoid spawning vehicles inside the player's truck or creating permanent gridlock due to broken AI logic.
+
+Persist the selected traffic mode in Settings so it remains selected after restarting the game.
+
+---
+
+11. A COMPLETE JOB, PICKUP, AND DELIVERY SYSTEM
+
+Jobs must involve real driving, loading, navigation, and unloading.
+
+The gameplay sequence must be:
+
+Garage or Job Board → Accept Job → Travel to Pickup → Load Cargo → Navigate → Reach Delivery Site → Unload Cargo → Complete Job → Receive Payment → Next Job
+
+Do not skip the loading or unloading stages.
+
+Job selection
+
+Create varied delivery jobs involving different cargo types, routes, truck requirements, distances, and rewards.
+
+Examples:
+
+- Rice and food grains.
+- Cement and construction materials.
+- Vegetables.
+- Fish.
+- Packaged consumer goods.
+- Timber or other suitable legal cargo.
+- General freight.
+- Covered and uncovered cargo.
+
+Each job must have a pickup location, a delivery location, a cargo definition, a compatible truck type, a measured route distance, a reward, and an appropriate estimated duration.
+
+The job board should display useful information without cluttering the screen.
+
+When a job is accepted, mark it as active and prevent accidental acceptance of multiple conflicting active jobs unless the existing game deliberately supports multiple jobs.
+
+Pickup location
+
+The truck must travel to a designated loading area.
+
+Use appropriate locations such as:
+
+- Warehouses.
+- Rice mills.
+- Markets.
+- Agricultural collection centers.
+- Construction supply depots.
+- Fish markets.
+- Freight yards.
+- Truck loading bays.
+
+When the truck reaches the pickup area, stop within the designated loading zone and activate the loading interaction.
+
+Loading animation
+
+Create a visible loading sequence suitable for the selected cargo.
+
+Examples:
+
+- Rice sacks being moved into the truck bed.
+- Cement bags being stacked.
+- Vegetable crates being loaded.
+- Fish boxes being carried into the vehicle.
+- General freight being placed inside the cargo compartment.
+- Tarpaulin being pulled over compatible cargo when appropriate.
+
+Use actual animated models or a convincing sequence of 3D object movements.
+
+The loading sequence should have sensible duration and visual feedback.
+
+Do not simply change the cargo text and claim that an animation occurred.
+
+Delivery location
+
+The delivery point must be a designated, reachable loading or unloading area.
+
+Possible destinations include:
+
+- A warehouse entrance.
+- A rice mill unloading yard.
+- A shop's freight area.
+- A construction material depot.
+- A market loading zone.
+- A fish-processing or wholesale distribution area.
+- A factory freight entrance.
+
+Never place a delivery target randomly in the middle of an active road.
+
+The truck must be able to reach and safely stop in the unloading zone.
+
+Use a clear marker, parking area, or delivery trigger positioned on the correct side of the road.
+
+Unloading animation
+
+After the truck enters the correct unloading zone and satisfies the required conditions:
+
+- Display a clear delivery prompt.
+- Start a visible unloading animation.
+- Remove or unload the cargo progressively.
+- Show a completion notification after the unloading sequence finishes.
+- Update the player's balance, job history, and progression.
+- Clear the active navigation route only after successful completion.
+- Return the player to an appropriate gameplay state.
+
+Use cargo-appropriate unloading visuals wherever practical.
+
+A delivery must not complete merely because the truck passes near the destination.
+
+---
+
+12. MULTIPLE TRUCKS AND CARGO CONFIGURATIONS
+
+Expand the garage so that it supports different functional truck types.
+
+Possible vehicle categories include:
+
+- Small delivery trucks.
+- Medium cargo trucks.
+- Heavy-duty trucks.
+- Flatbed trucks.
+- Covered cargo trucks.
+- Open-body trucks.
+- Container trucks.
+- Dump trucks, if supported by the existing asset and physics systems.
+
+Each truck must have a suitable model, dimensions, cargo capacity, top speed, acceleration, braking, turning behavior, fuel capacity, and compatible cargo types.
+
+Do not make every truck behave identically.
+
+Cargo appearance
+
+Cargo must be visually represented in the truck.
+
+Examples:
+
+- Visible rice sacks in an open truck.
+- Cement bags stacked appropriately.
+- Vegetable crates arranged in rows.
+- Fish boxes or insulated containers.
+- Timber arranged and secured on a suitable flatbed.
+- Container freight inside an appropriate container.
+- Covered cargo under a blue or other suitable tarpaulin.
+
+Some loads should be exposed, while others should be covered according to cargo type and truck configuration.
+
+Cargo must be positioned and attached correctly so that it does not float, clip through the vehicle, or fall through the truck bed during ordinary driving.
+
+Use compatible existing assets or implement an extensible vehicle-and-cargo asset system.
+
+Allow additional truck models and cargo assets to be integrated without rewriting the entire game.
+
+---
+
+13. REDESIGN THE MAIN MENU AND DASHBOARD
+
+Use the reference images to create a professional interface with a consistent visual language.
+
+Main menu
+
+Include appropriate existing or newly implemented options such as:
+
+- Play Game.
+- Continue, if supported.
+- Garage.
+- Jobs.
+- Map.
+- Settings.
+- About.
+- Exit or Return, where supported by the platform.
+
+Use a visually impressive truck and Bangladeshi road environment as the background.
+
+Keep text readable and buttons properly aligned.
+
+In-game driving HUD
+
+Include:
+
+- Compact minimap.
+- Active destination and remaining distance.
+- Current speed.
+- RPM.
+- Gear selection and gear state.
+- Fuel level.
+- Steering controls.
+- Accelerator and brake.
+- Horn and lights.
+- Camera switching.
+- Pause button.
+
+Show only the most relevant job information while driving.
+
+Use a compact destination card rather than allowing a large job panel to cover the road.
+
+Garage
+
+Include:
+
+- Truck selection.
+- Large truck preview.
+- Truck specifications.
+- Cargo compatibility.
+- Vehicle status.
+- Select or purchase/unlock controls where supported.
+- Clear navigation back to the game.
+
+Job Board
+
+Include:
+
+- Cargo thumbnail or 3D cargo preview.
+- Pickup and destination.
+- Route distance.
+- Estimated travel duration.
+- Reward.
+- Required truck type.
+- Accept Job button.
+
+Settings
+
+Include:
+
+- Graphics quality.
+- Traffic density: Low, Medium, High.
+- Audio and sound levels.
+- Control sensitivity.
+- Camera settings.
+- Simulation-time mode or quick-job duration.
+- Language settings if the project already supports them.
+- Landscape gameplay behavior where applicable.
+
+Persist settings properly.
+
+All panels must be responsive and must not overlap.
+
+---
+
+14. MAP SCREEN AND ACTIVE DESTINATION DISPLAY
+
+Create a dedicated map screen inspired by the reference images.
+
+It should show:
+
+- The connected Manikganj road network.
+- Important towns and verified settlements.
+- The player's current position.
+- The selected destination.
+- The current navigation route.
+- Remaining distance.
+- Nearby junctions and useful landmarks.
+
+Use a suitable map scale and clear visual hierarchy.
+
+The map should support the actual in-game route system rather than acting as an unrelated decorative image.
+
+When a job is accepted, highlight its route.
+
+When the player changes the active job, update the route and destination.
+
+Do not permanently display Singair as the active destination.
+
+Use the selected job's destination, including Manikganj Sadar, Saturia, Shibalaya, Ghior, Harirampur, Daulatpur, or other supported destinations.
+
+If the player is off-route, update navigation appropriately.
+
+---
+
+15. AUDIO AND VEHICLE SOUND
+
+Improve the existing audio system while preserving working features.
+
+Implement suitable sound for:
+
+- Truck engine idle.
+- Engine acceleration and deceleration.
+- Gear changes.
+- Horn.
+- Braking.
+- Tire and road noise.
+- Ambient traffic.
+- Loading and unloading.
+- Optional environmental sounds.
+
+Engine sound should respond to RPM, throttle, load, and vehicle state.
+
+Avoid playing the same engine loop at an unchanged pitch regardless of speed.
+
+Critical audio lifecycle bug
+
+When the player pauses, exits gameplay, returns to the main menu, switches vehicles, or navigates away from the driving scene, manage audio correctly.
+
+Stop or release inappropriate sounds when gameplay ends.
+
+Prevent multiple engine loops from playing simultaneously after repeated starts.
+
+Prevent truck engine sounds from continuing after leaving the game scene.
+
+Respect the existing sound settings and user-selected volumes.
+
+---
+
+16. REALISTIC GAME FLOW AND GAME STATE
+
+Implement a coherent state system for:
+
+- Main menu.
+- Garage.
+- Job board.
+- Job accepted.
+- Travelling to pickup.
+- Loading.
+- Travelling to destination.
+- Unloading.
+- Job completed.
+- Paused.
+- Failed or cancelled job, if supported.
+
+Use the actual game state to determine which UI panels, controls, animations, audio loops, and navigation elements should be active.
+
+Prevent invalid state transitions.
+
+Examples:
+
+- The truck must not begin loading before reaching the pickup area.
+- A job cannot be marked complete before successful unloading.
+- The destination must not disappear while the delivery is still active.
+- A completed job must not pay the reward twice.
+- The game must not continue unwanted engine audio after leaving gameplay.
+- Opening the settings screen must not accidentally trigger driving controls.
+
+Persist appropriate progress and settings using the existing save-data architecture.
+
+---
+
+17. PERFORMANCE AND ANDROID COMPATIBILITY
+
+The game must remain practical to play on an Android phone.
+
+Optimize the actual rendering and simulation systems.
+
+Implement where supported:
+
+- Level of detail.
+- Texture compression.
+- Efficient material usage.
+- Object pooling.
+- Visibility culling.
+- Efficient road and vegetation rendering.
+- Appropriate traffic simulation limits.
+- Reusable UI components.
+- Reduced unnecessary per-frame calculations.
+- Sensible shadow and reflection quality.
+- Asset loading that avoids long freezes.
+- Memory management when switching between scenes.
+
+Provide graphics-quality settings with meaningful differences in visual quality and performance.
+
+Do not make the high-quality mode a simple label that leaves the same graphics unchanged.
+
+Do not sacrifice all visual quality just to maximize the frame rate, and do not introduce visual effects that make the game unusable on ordinary Android hardware.
+
+Test on the actual supported runtime where possible. If a feature cannot be tested on a physical phone, state that limitation honestly.
+
+---
+
+18. TECHNICAL IMPLEMENTATION RULES
+
+Follow these rules throughout the upgrade:
+
+1. Inspect the existing code before editing.
+2. Reuse the current game engine and architecture.
+3. Implement real functionality instead of mock buttons and decorative placeholders.
+4. Do not replace the game with a static image, screenshot, or non-interactive prototype.
+5. Do not fabricate map measurements, test results, or performance statistics.
+6. Do not silently remove working systems.
+7. Keep the source code organized and maintainable.
+8. Validate data received by route, job, vehicle, and save systems.
+9. Handle loading errors and missing assets gracefully.
+10. Preserve backward compatibility with existing save data where feasible.
+11. Ensure all buttons perform the action indicated by their labels.
+12. Do not add unnecessary paid APIs or introduce new services without explaining the dependency.
+13. If external geographic data or 3D assets are required, identify their source and any relevant usage restrictions.
+14. If a requirement is blocked by missing source files, unavailable assets, platform restrictions, or missing APIs, explain the exact blocker and implement the remaining feasible work.
+15. Do not claim that a task is complete merely because code was generated.
+
+If the available project tools can edit the repository directly, apply the changes to the actual project files. If they cannot, provide complete, compatible file changes and precise integration instructions instead of claiming to have committed them.
+
+---
+
+19. REQUIRED TESTING AND ACCEPTANCE CHECKLIST
+
+After implementing the changes, verify each of the following.
+
+UI and orientation
+
+- [ ] Landscape gameplay works using the strongest supported orientation mechanism.
+- [ ] The HUD adapts to the actual viewport.
+- [ ] No unintended overlap between UI elements.
+- [ ] Buttons remain visible and usable.
+- [ ] Long destination names do not break the layout.
+- [ ] Menus and panels open and close correctly.
+
+Graphics
+
+- [ ] Truck exterior quality is improved.
+- [ ] Cockpit interior quality is improved.
+- [ ] Road and environment quality is improved.
+- [ ] Lighting and materials are consistent.
+- [ ] Multiple truck models are supported.
+- [ ] Graphics settings make real changes.
+
+Vehicle physics
+
+- [ ] Steering is smooth.
+- [ ] Excessive shaking and body roll are reduced.
+- [ ] Acceleration and braking behave consistently.
+- [ ] Vehicle handling changes appropriately with speed and cargo.
+- [ ] The truck remains controllable during turns.
+
+Map and navigation
+
+- [ ] Supported Manikganj destinations are connected by a coherent road network.
+- [ ] Singair is available but not permanently forced as the destination.
+- [ ] Routes follow connected roads.
+- [ ] Distances are calculated from route segments.
+- [ ] Remaining distance changes with actual route progress.
+- [ ] Navigation updates when the active job changes.
+- [ ] Arrival detection works at the designated destination.
+
+Jobs and cargo
+
+- [ ] Jobs display their correct route distances.
+- [ ] Pickup and delivery locations are reachable.
+- [ ] Loading animations actually run.
+- [ ] Cargo appears on the correct vehicle.
+- [ ] Unloading animations actually run.
+- [ ] Deliveries cannot complete in the middle of a road.
+- [ ] Job rewards are granted exactly once.
+- [ ] Quick-job timing is consistent with the selected simulation mode.
+
+Traffic and audio
+
+- [ ] Low traffic produces fewer vehicles.
+- [ ] Medium traffic produces a moderate traffic level.
+- [ ] High traffic produces substantially heavier traffic and congestion.
+- [ ] Traffic affects actual driving and travel time.
+- [ ] Engine sound responds to the vehicle state.
+- [ ] Audio does not continue incorrectly after exiting gameplay.
+
+Final technical verification
+
+- [ ] The project builds or runs using its existing workflow.
+- [ ] No new critical runtime errors remain.
+- [ ] Existing working features remain available.
+- [ ] The game can be played from the main menu through a complete delivery.
+- [ ] Changes have been verified using actual project execution where possible.
+
+Do not mark an item as passed merely because its code exists. Verify the actual behavior or explicitly label the item as untested.
+
+---
+
+20. IMPLEMENTATION ORDER
+
+Work in the following priority order:
+
+Phase 1 — Inspect and stabilize
+
+- Inspect the complete project.
+- Identify the existing rendering engine and architecture.
+- Fix the UI overlap.
+- Fix the landscape gameplay layout.
+- Fix excessive steering shake.
+
+Phase 2 — Core driving systems
+
+- Stabilize vehicle physics.
+- Implement route-distance tracking.
+- Correct destination and minimap behavior.
+- Implement consistent simulation-time scaling.
+
+Phase 3 — Job gameplay
+
+- Improve the job board.
+- Implement pickup and delivery zones.
+- Implement cargo loading and unloading.
+- Support multiple truck and cargo types.
+
+Phase 4 — Traffic and world
+
+- Implement the three actual traffic modes.
+- Expand the connected Manikganj road network.
+- Improve towns, villages, roads, rivers, and roadside scenery.
+
+Phase 5 — High-quality graphics
+
+- Upgrade truck exterior models.
+- Upgrade cockpit and dashboard.
+- Upgrade materials, lighting, road textures, and environment.
+- Improve menus, garage, job board, and map presentation to match the reference images.
+
+Phase 6 — QA and delivery
+
+- Run the available build and runtime checks.
+- Test complete job sequences.
+- Fix regressions.
+- Verify UI layouts at multiple screen sizes.
+- Report remaining blockers honestly.
+
+You may reorganize this order if the existing architecture requires a different dependency sequence, but do not ignore any phase.
+
+---
+
+21. FINAL RESPONSE REQUIREMENTS
+
+When you finish working on the project, provide a concise but specific implementation report containing:
+
+1. Which actual files were modified.
+2. What was implemented in each major system.
+3. How the UI overlap was fixed.
+4. How landscape orientation is handled on the target platform.
+5. How route distance and travel-time calculations work.
+6. How the accelerated 2–5-minute job mode is implemented.
+7. How the steering physics and traffic modes were improved.
+8. Which graphics assets were upgraded or newly added.
+9. Which tests were executed and their actual results.
+10. Which items remain incomplete, blocked, or untested.
+
+Provide the updated project or the actual changed files through the available project workflow.
+
+If you cannot access the repository or modify the files directly, tell me precisely what access or files you need. Do not fabricate a completed project, successful build, test result, or screenshot.
+
+FINAL OBJECTIVE
+
+Transform my existing ManikganjSimulator into a polished, visually rich, genuinely playable Bangladesh truck simulator with realistic-looking trucks, detailed interiors, smooth vehicle handling, a connected Manikganj-inspired world, meaningful traffic, accurate route-distance calculations, quick but coherent delivery jobs, animated cargo handling, and a clean landscape interface.
+
+The four reference images define the visual direction. The first image defines the existing problems. The actual game must be upgraded, not merely redesigned in a mockup. Preserve existing functionality, implement the changes, test them, and report only what has genuinely been completed.

@@ -1,0 +1,197 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Verified primary project owner OR explicitly granted adminRole doc
+    function isPrimaryOwner() {
+      return isVerifiedUser() && request.auth.token.email == 'akashsheikh0004@gmail.com';
+    }
+
+    function isAdmin() {
+      return isPrimaryOwner()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/adminRoles/$(request.auth.uid)));
+    }
+
+    function isValidPlayerProfile(data, ownerUid) {
+      return data.keys().hasAll(['userId', 'moneyBdt', 'selectedVehicleId', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId',
+          'moneyBdt',
+          'selectedVehicleId',
+          'cabColor',
+          'cargoColor',
+          'totalDeliveries',
+          'totalDistanceKm',
+          'fuelPercent',
+          'damagePercent',
+          'ownedVehicles',
+          'completedMissionIds',
+          'upgrades',
+          'lastSafePos',
+          'settings',
+          'updatedAtIso',
+          'updatedAt'
+        ])
+        && data.userId is string && data.userId == ownerUid && data.userId.size() <= 128
+        && data.moneyBdt is number && data.moneyBdt >= 0 && data.moneyBdt <= 100000000
+        && data.selectedVehicleId is string && data.selectedVehicleId.size() <= 64
+        && (!('cabColor' in data) || (data.cabColor is string && data.cabColor.size() <= 16))
+        && (!('cargoColor' in data) || (data.cargoColor is string && data.cargoColor.size() <= 16))
+        && (!('totalDeliveries' in data) || (data.totalDeliveries is number && data.totalDeliveries >= 0 && data.totalDeliveries <= 100000))
+        && (!('totalDistanceKm' in data) || (data.totalDistanceKm is number && data.totalDistanceKm >= 0 && data.totalDistanceKm <= 1000000))
+        && (!('fuelPercent' in data) || (data.fuelPercent is number && data.fuelPercent >= 0 && data.fuelPercent <= 100))
+        && (!('damagePercent' in data) || (data.damagePercent is number && data.damagePercent >= 0 && data.damagePercent <= 100))
+        && (!('ownedVehicles' in data) || (data.ownedVehicles is list && data.ownedVehicles.size() <= 10 && (data.ownedVehicles.size() == 0 || data.ownedVehicles[0] is string)))
+        && (!('completedMissionIds' in data) || (data.completedMissionIds is list && data.completedMissionIds.size() <= 50 && (data.completedMissionIds.size() == 0 || data.completedMissionIds[0] is string)))
+        && (!('updatedAtIso' in data) || (data.updatedAtIso is string && data.updatedAtIso.size() <= 48))
+        && (!('upgrades' in data) || data.upgrades is map)
+        && (!('lastSafePos' in data) || data.lastSafePos is map)
+        && (!('settings' in data) || data.settings is map)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidLeaderboardEntry(data, ownerUid) {
+      return data.keys().hasAll(['userId', 'displayName', 'deliveries', 'distanceKm', 'moneyBdt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'displayName', 'deliveries', 'distanceKm', 'moneyBdt', 'updatedAt'])
+        && data.userId is string && data.userId == ownerUid && data.userId.size() <= 128
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 48
+        && data.deliveries is number && data.deliveries >= 0 && data.deliveries <= 100000
+        && data.distanceKm is number && data.distanceKm >= 0 && data.distanceKm <= 1000000
+        && data.moneyBdt is number && data.moneyBdt >= 0 && data.moneyBdt <= 100000000
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGameWorld(data, docId) {
+      return data.keys().hasAll(['worldId', 'name', 'version', 'status', 'payloadJson', 'updatedByUid', 'updatedAt'])
+        && data.keys().hasOnly(['worldId', 'name', 'version', 'status', 'payloadJson', 'updatedByUid', 'updatedAt'])
+        && data.worldId is string && data.worldId == docId && data.worldId.size() <= 64
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 80
+        && data.version is number && data.version >= 1 && data.version <= 999999
+        && (data.status == 'draft' || data.status == 'published')
+        && data.payloadJson is string && data.payloadJson.size() >= 2 && data.payloadJson.size() <= 900000
+        && data.updatedByUid is string && data.updatedByUid == request.auth.uid && data.updatedByUid.size() <= 128
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminRole(data, targetUid) {
+      return data.keys().hasAll(['userId', 'role', 'grantedAt'])
+        && data.keys().hasOnly(['userId', 'role', 'grantedAt'])
+        && data.userId is string && data.userId == targetUid && data.userId.size() <= 128
+        && data.role == 'admin'
+        && data.grantedAt == request.time;
+    }
+
+    // Private per-user save profiles (Zero PII exposure to other users)
+    match /users/{userId}/save/{saveId} {
+      allow get: if isValidId(userId) && isValidId(saveId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId) && isValidId(saveId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidPlayerProfile(incoming(), userId);
+      allow update: if isValidId(userId) && isValidId(saveId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidPlayerProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'moneyBdt',
+          'selectedVehicleId',
+          'cabColor',
+          'cargoColor',
+          'totalDeliveries',
+          'totalDistanceKm',
+          'fuelPercent',
+          'damagePercent',
+          'ownedVehicles',
+          'completedMissionIds',
+          'upgrades',
+          'lastSafePos',
+          'settings',
+          'updatedAtIso',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isValidId(saveId) && isOwner(userId);
+    }
+
+    // Public driver leaderboard (contains NO email or PII)
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if resource.data.deliveries >= 0 && resource.data.moneyBdt >= 0;
+      allow create: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId);
+      allow update: if isValidId(userId)
+        && isVerifiedUser()
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName',
+          'deliveries',
+          'distanceKm',
+          'moneyBdt',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+    }
+
+    // Admin role allowlist (only primary verified owner can grant/revoke admins)
+    match /adminRoles/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isPrimaryOwner());
+      allow list: if false;
+      allow create, update: if isValidId(userId) && isPrimaryOwner() && isValidAdminRole(incoming(), userId);
+      allow delete: if isValidId(userId) && isPrimaryOwner();
+    }
+
+    // Versioned Game Worlds:
+    // - 'published' is readable by all players so everyone plays the live world
+    // - drafts and ALL writes/deletes require verified Admin authorization
+    match /worlds/{worldId} {
+      allow get: if isValidId(worldId) && (worldId == 'published' || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(worldId) && isAdmin() && isValidGameWorld(incoming(), worldId);
+      allow update: if isValidId(worldId) && isAdmin()
+        && isValidGameWorld(incoming(), worldId)
+        && incoming().worldId == existing().worldId
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'version',
+          'status',
+          'payloadJson',
+          'updatedByUid',
+          'updatedAt'
+        ]);
+      allow delete: if isValidId(worldId) && isAdmin() && worldId != 'published';
+    }
+  }
+}

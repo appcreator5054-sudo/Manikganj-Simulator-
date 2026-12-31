@@ -1,0 +1,95 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "PlayerProfile",
+      "description": "Private cloud save state for a ManikganjSimulator driver.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "moneyBdt": { "type": "number" },
+        "selectedVehicleId": { "type": "string", "maxLength": 64 },
+        "cabColor": { "type": "string", "maxLength": 16 },
+        "cargoColor": { "type": "string", "maxLength": 16 },
+        "totalDeliveries": { "type": "number" },
+        "totalDistanceKm": { "type": "number" },
+        "fuelPercent": { "type": "number" },
+        "damagePercent": { "type": "number" },
+        "ownedVehicles": { "type": "array" },
+        "completedMissionIds": { "type": "array" },
+        "upgrades": { "type": "object" },
+        "lastSafePos": { "type": "object" },
+        "settings": { "type": "object" },
+        "updatedAtIso": { "type": "string", "maxLength": 48 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "moneyBdt", "selectedVehicleId", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public top driver stats containing no PII (display name only).",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": { "type": "string", "maxLength": 48 },
+        "deliveries": { "type": "number" },
+        "distanceKm": { "type": "number" },
+        "moneyBdt": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "deliveries", "distanceKm", "moneyBdt", "updatedAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Authorized Admin Studio operator role granted strictly by the owner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["admin"] },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "grantedAt"]
+    },
+    "GameWorld": {
+      "title": "GameWorld",
+      "description": "Versioned ManikganjSimulator game world document (draft or published).",
+      "type": "object",
+      "properties": {
+        "worldId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "version": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published"] },
+        "payloadJson": { "type": "string", "maxLength": 900000 },
+        "updatedByUid": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["worldId", "name", "version", "status", "payloadJson", "updatedByUid", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/save/{saveId}": {
+      "schema": { "$ref": "#/entities/PlayerProfile" },
+      "description": "Private save profile restricted strictly to the owning authenticated user."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public driver leaderboard without emails or private fields."
+    },
+    "/adminRoles/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Explicit admin allowlist managed exclusively by the verified owner."
+    },
+    "/worlds/{worldId}": {
+      "schema": { "$ref": "#/entities/GameWorld" },
+      "description": "Published world readable by all players; drafts & writes restricted strictly to verified admins."
+    }
+  }
+}
